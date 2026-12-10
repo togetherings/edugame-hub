@@ -76,7 +76,11 @@ class Handler(HubHandler):
     service = service
     store = store
     signer = Signer(secrets.token_bytes(32))
-    quiet = os.environ.get("EDUGAME_HUB_DEV_QUIET") == "1"
+
+    @property
+    def quiet(self):
+        # Read on every request: tools like the kit's games-page test set it after importing this module.
+        return os.environ.get("EDUGAME_HUB_DEV_QUIET") == "1"
 
     def who(self):
         query = parse_qs(urlsplit(self.path).query)
