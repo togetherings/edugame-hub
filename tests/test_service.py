@@ -3,10 +3,10 @@ import os
 
 import pytest
 
-from kolibri_games import registry
-from kolibri_games.service import GameService, MemoryStore, PlatformError, Player
-from kolibri_games.sources import FolderSource
-from kolibri_games.views_common import results_csv
+from edugame_hub import registry
+from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
+from edugame_hub.sources import FolderSource
+from edugame_hub.views_common import results_csv
 from tests.helpers import ALL_GAME_DIRS, GAMES, Clock, folder_game, game_dir
 
 FAC = "f" * 32
@@ -271,27 +271,27 @@ def test_a_clock_jump_during_play_doesnt_count(setup):
 
 def test_registry_finds_games_and_reports_problems(tmp_path):
     os.environ["KOLIBRI_HOME"] = str(tmp_path)
-    os.environ["KOLIBRI_GAMES_PATH"] = os.pathsep.join(ALL_GAME_DIRS)
+    os.environ["EDUGAME_HUB_PATH"] = os.pathsep.join(ALL_GAME_DIRS)
     try:
         keys = [g.key for g in registry.discover(refresh=True)]
         assert "g-org.togetherings.number-hunt" in keys
         assert registry.get("g-org.togetherings.memory-match").playable
-        broken = tmp_path / "kolibri_games" / "games" / "future"
+        broken = tmp_path / "edugame_hub" / "games" / "future"
         broken.mkdir(parents=True)
-        (broken / "kolibri-game.json").write_text(
+        (broken / "edugame-hub.json").write_text(
             '{"format": 1, "type": "saved", "id": "org.example.future", "version": "1.0", "title": "Future", '
             '"requires_platform": ">=9"}'
         )
         entry = registry.get("g-org.example.future", refresh=True)
         assert not entry.playable and entry.origin == "installed"
         text = " ".join(entry.problems)
-        assert "Kolibri Games >=9" in text and "start page" in text
-        (tmp_path / "kolibri_games" / "games" / "junk.zip").write_bytes(b"not a zip")
+        assert "Edugame Hub >=9" in text and "start page" in text
+        (tmp_path / "edugame_hub" / "games" / "junk.zip").write_bytes(b"not a zip")
         junk = [g for g in registry.discover(refresh=True) if g.source.location.endswith("junk.zip")]
         assert junk and junk[0].key.startswith("x-") and junk[0].problems
         assert registry.get("../etc") is None
     finally:
-        del os.environ["KOLIBRI_GAMES_PATH"]
+        del os.environ["EDUGAME_HUB_PATH"]
         del os.environ["KOLIBRI_HOME"]
         registry.discover(refresh=True)
 
@@ -310,7 +310,7 @@ def test_saved_games_keep_progress_but_cant_be_challenges(setup):
 
 
 def levels_game():
-    from kolibri_games.registry import GameEntry, check
+    from edugame_hub.registry import GameEntry, check
 
     source = FolderSource(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "levels-game"))
     manifest = source.manifest()
@@ -367,7 +367,7 @@ def test_which_attempt_counts_can_be_latest_or_every_attempt_added_up(setup):
 
 
 def test_games_are_told_kolibris_language(setup):
-    from kolibri_games.views_common import session
+    from edugame_hub.views_common import session
 
     service, clock, amina, ben, cara, coach = setup
     game = folder_game("memory-match")

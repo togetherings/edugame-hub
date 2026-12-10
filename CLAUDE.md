@@ -1,6 +1,11 @@
 # Notes for working on this repository
 
-- Python package: `kolibri_games/`. Kolibri plugin name: `kolibri_games`.
+- Edugame Hub (was Kolibri Games until 0.3.0). Python package: `edugame_hub/`. Kolibri plugin name:
+  `edugame_hub`. Write "Edugame" in all text (the kit's JavaScript object stays `EduGame`).
+- What games depend on is named after the hub, never the system it runs in: `__edugame_hub__/sdk.js`,
+  `window.EdugameHub`, `edugame-hub.json`, `platform.name` "edugame-hub". `platform.host` says where it
+  runs ("kolibri", "standalone", "preview", "browser"); keep Kolibri words (facility, coach) out of what
+  games see. Change the game API version (`API_VERSION`, sdk.js, app.js) together.
 - Keep `service.py`, `ranking.py`, `channel.py`, `wiki.py`, `wikirace.py`, `photos.py`, `photoguess.py`,
   `smokesignals.py`, `smokerooms.py`, `install.py`, `manifest.py`,
   `registry.py`, `sources.py`, `views_common.py` free of Django imports; Django code lives in `models.py`, `store_django.py`,
@@ -10,7 +15,7 @@
   and give slow work limits and pauses (see wiki.shortest_route).
 - Tests: `python -m pytest` (unit), `python -m tests.e2e_browser` (Playwright, preview server),
   `tests/integration/smoke.py` (inside a real Kolibri; see .github/workflows/ci.yml).
-- Bump `__version__` in `kolibri_games/__init__.py` and add a CHANGELOG entry before a release.
+- Bump `__version__` in `edugame_hub/__init__.py` and add a CHANGELOG entry before a release.
   Releases are published by a person in GitHub's Releases page (tag `vX.Y.Z`); the Release
   workflow then builds and attaches the files. Claude sessions can't create tags or releases.
 - Three kinds of game (manifest `type`): Saved, Scored and Server Games. Saved and Scored Games are

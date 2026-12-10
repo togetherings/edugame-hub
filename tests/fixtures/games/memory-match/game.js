@@ -1,9 +1,9 @@
 /* Memory Match: a client-scored game. It has no rule checker on the server,
  * so its scores are marked "unchecked" for coaches. Each move is still logged
- * with KolibriGames.move() so coaches can review how a game went. */
+ * with EdugameHub.move() so coaches can review how a game went. */
 (function () {
   "use strict";
-  var KG = window.KolibriGames;
+  var KG = window.EdugameHub;
   var $ = function (id) { return document.getElementById(id); };
 
   var SYMBOLS = [

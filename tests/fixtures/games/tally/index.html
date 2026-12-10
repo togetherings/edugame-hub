@@ -13,10 +13,10 @@
     <button type="button" id="add">Add one</button>
     <button type="button" id="exit">Back to games</button>
   </main>
-  <script src="__kolibri_games__/sdk.js"></script>
+  <script src="__edugame_hub__/sdk.js"></script>
   <script>
     (function () {
-      var KG = window.KolibriGames;
+      var KG = window.EdugameHub;
       var count = 0;
       var shown = document.getElementById("count");
       KG.ready().then(function () { return KG.getState(); }).then(function (state) {

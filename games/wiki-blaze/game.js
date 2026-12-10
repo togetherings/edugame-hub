@@ -1,18 +1,18 @@
 /* Wiki BLAZE (Browsing Links A-to-Z Exploration).
  *
- * The Kolibri Games server does the real work: it reads the articles from the
+ * The Edugame Hub server does the real work: it reads the articles from the
  * device's Wikipedia file, checks every link, keeps the learner's chain of
  * articles and works out the score. This page only shows what the server
  * sends and passes on what the learner clicks:
  *
- *   KolibriGames.move("go",   {to: path})   follow a link in the article
- *   KolibriGames.move("back", {step: n})    go back to article n of the chain
+ *   EdugameHub.move("go",   {to: path})   follow a link in the article
+ *   EdugameHub.move("back", {step: n})    go back to article n of the chain
  *
  * Each reply has the new page, the chain and whether the goal is reached.
  */
 (function () {
   "use strict";
-  var KG = window.KolibriGames;
+  var KG = window.EdugameHub;
   var $ = function (id) { return document.getElementById(id); };
   var S = { busy: false, started: 0, timer: null, goal: null, steps: 0, info: null };
 
@@ -206,7 +206,7 @@
   KG.ready().then(function (info) {
     S.info = info;
     if (info.preview) {
-      $("intro-rule").textContent = "Wiki BLAZE needs Kolibri Games to play, because the server reads Wikipedia and checks every link.";
+      $("intro-rule").textContent = "Wiki BLAZE needs Edugame Hub to play, because the server reads Wikipedia and checks every link.";
       $("btn-start").disabled = true;
       return;
     }

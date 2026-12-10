@@ -3,8 +3,8 @@ import os
 
 import pytest
 
-from kolibri_games import registry, views_common, wiki, wikirace
-from kolibri_games.service import GameService, MemoryStore, PlatformError, Player
+from edugame_hub import registry, views_common, wiki, wikirace
+from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
 from tests.helpers import ROOT, Clock, folder_game
 
 TINY = os.path.join(ROOT, "examples", "tiny-wiki")
@@ -15,7 +15,7 @@ CLASS_A = "e" * 32
 @pytest.fixture
 def blaze():
     """Wiki BLAZE with the tiny wiki as its Wikipedia file."""
-    os.environ["KOLIBRI_GAMES_DATA_WIKIPEDIA"] = TINY
+    os.environ["EDUGAME_HUB_DATA_WIKIPEDIA"] = TINY
     try:
         game = folder_game("wiki-blaze")
         assert game.playable, game.problems
@@ -28,7 +28,7 @@ def blaze():
         service.save_settings(game, FAC, {}, {"list": "all"}, coach.id)
         yield game, service, clock, amina, ben, coach
     finally:
-        del os.environ["KOLIBRI_GAMES_DATA_WIKIPEDIA"]
+        del os.environ["EDUGAME_HUB_DATA_WIKIPEDIA"]
 
 
 def tiny():

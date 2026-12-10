@@ -4,11 +4,11 @@ import os
 
 import pytest
 
-from kolibri_games import manifest as mf
-from kolibri_games import ranking
-from kolibri_games import scoring as sc
-from kolibri_games.sources import FolderSource
-from kolibri_games.versions import VersionError, parse_version, satisfies
+from edugame_hub import manifest as mf
+from edugame_hub import ranking
+from edugame_hub import scoring as sc
+from edugame_hub.sources import FolderSource
+from edugame_hub.versions import VersionError, parse_version, satisfies
 from tests.helpers import GAMES, Attempt, all_games
 
 VALID = {
@@ -41,7 +41,7 @@ def test_versions():
 
 def test_sample_games_are_valid():
     for folder in all_games():
-        with open(os.path.join(folder, "kolibri-game.json")) as f:
+        with open(os.path.join(folder, "edugame-hub.json")) as f:
             m = mf.loads(f.read())
         assert m.entry == "index.html"
 
@@ -260,7 +260,7 @@ def test_reported_values_are_checked():
 def test_manifest_json_files_are_pretty():
     # Catches accidental edits that break the sample manifests' formatting.
     for folder in all_games():
-        with open(os.path.join(folder, "kolibri-game.json")) as f:
+        with open(os.path.join(folder, "edugame-hub.json")) as f:
             json.load(f)
 
 
@@ -279,7 +279,7 @@ def test_the_three_kinds_of_game():
         with pytest.raises(mf.ManifestError) as e:
             mf.validate(bad)
         assert any(why in p for p in e.value.problems), (why, e.value.problems)
-    server = mf.validate(json.load(open(os.path.join(GAMES, "wiki-blaze", "kolibri-game.json"))))
+    server = mf.validate(json.load(open(os.path.join(GAMES, "wiki-blaze", "edugame-hub.json"))))
     assert server.is_server and not server.in_channels
 
 

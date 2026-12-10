@@ -1,9 +1,9 @@
 # Scores and scoreboards
 
-Every Scored Game and Server Game has a `scoring` section in its `kolibri-game.json`. It says what
+Every Scored Game and Server Game has a `scoring` section in its `edugame-hub.json`. It says what
 the scores are, how they're ranked, and which scoreboards there are. The same section is used on
 the games page (free play and challenges) and for Scored Games in Kolibri channels. Games made
-with [EduGame Kit](https://github.com/togetherings/edugame-kit) get it from their `edugame.json`.
+with [Edugame Kit](https://github.com/togetherings/edugame-kit) get it from their `edugame.json`.
 
 ## One score
 
@@ -115,8 +115,8 @@ whole game:
 A Scored Game in a channel saves its scores in SCORM `cmi.suspend_data`, and the games page reads
 them from there. `saved_data` says how:
 
-- **Left out**, for games made with EduGame Kit: each board is a key holding a list of the fields'
-  values in `fields` order. An EduGame Kit game without levels saves one board, `main`, and each
+- **Left out**, for games made with Edugame Kit: each board is a key holding a list of the fields'
+  values in `fields` order. An Edugame Kit game without levels saves one board, `main`, and each
   Kolibri resource of it gets its own scoreboard, named after the resource. Keys starting with `_`
   are the game's own save, never boards.
 - **`{"in": "scorm"}`**, for games that save their own way: each field says where its value is,
@@ -130,4 +130,4 @@ mode).
 
 Don't send scores to Kolibri itself (`cmi.core.score.raw`): Kolibri reads a SCORM score as how
 much of a resource is done, so a resource would only count as done at 100. Set only the status:
-`incomplete`, then `passed` (Kolibri ignores `completed`). EduGame Kit does this for you.
+`incomplete`, then `passed` (Kolibri ignores `completed`). Edugame Kit does this for you.

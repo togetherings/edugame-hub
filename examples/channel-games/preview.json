@@ -1,5 +1,5 @@
 {
- "_about": "Pretend Scored Game resources and saved data for the preview server: kolibri-games-preview games --channel examples/channel-games/preview.json",
+ "_about": "Pretend Scored Game resources and saved data for the preview server: edugame-hub-preview games --channel examples/channel-games/preview.json",
  "resources": [
   {
    "source": "lit",

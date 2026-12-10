@@ -1,8 +1,8 @@
 import os
 from datetime import datetime, timedelta, timezone
 
-from kolibri_games.registry import GameEntry, check
-from kolibri_games.sources import FolderSource
+from edugame_hub.registry import GameEntry, check
+from edugame_hub.sources import FolderSource
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAMES = os.path.join(ROOT, "games")  # the games this repository ships (Server Games)

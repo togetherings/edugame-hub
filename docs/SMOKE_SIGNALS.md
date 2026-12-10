@@ -10,7 +10,7 @@ It needs three or more players on the same Kolibri server, each on their own dev
 ## Setting it up (administrators)
 
 On the games page, open **Setup**, choose `org.togetherings.smoke-signals-<version>.zip`
-(attached to each [release](https://github.com/togetherings/kolibri-games/releases)) and click
+(attached to each [release](https://github.com/togetherings/edugame-hub/releases)) and click
 **Install**. It needs no other files.
 
 ## Playing

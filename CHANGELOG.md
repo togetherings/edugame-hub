@@ -1,6 +1,30 @@
 # Changelog
 
-## 0.2.1
+## 0.3.0
+
+**Kolibri Games is now Edugame Hub.** Nothing has been released to users under the old name, so
+the old names are gone, with no fallbacks:
+
+- The repository is togetherings/edugame-hub. The Python package is `edugame-hub` (import
+  `edugame_hub`), and the Kolibri plugin is `edugame_hub`: `kolibri plugin enable edugame_hub`.
+  The games page is at `/kolibri/<language>/edugame_hub/`.
+- Games load the SDK from `__edugame_hub__/sdk.js`, and it's `window.EdugameHub`.
+- Game manifests are `edugame-hub.json` (was `kolibri-game.json`).
+- The tools are `edugame-hub-pack` and `edugame-hub-preview`, and the settings are
+  `EDUGAME_HUB_PATH`, `EDUGAME_HUB_DATA_WIKIPEDIA`, `EDUGAME_HUB_DATA_PHOTO_PACKS` and so on. The
+  check command is `kolibri manage edugame_hub_check`. Games and data live in
+  `<KOLIBRI_HOME>/edugame_hub/`.
+- The database tables are `edugame_hub_*`, made by one new migration (the old five are gone).
+- **Game API version 3.** Messages between games and the page are marked `hub` (was `kg`), and
+  `ready()` now gives `platform`: `{name: "edugame-hub", host, version, api}`. `host` is the
+  system the hub runs in: `"kolibri"`, `"preview"` (the preview server) or `"browser"` (a game
+  opened on its own). Games should check `name` for hub features and look at `host` only when
+  something really differs.
+- Wiki BLAZE and Smoke Signals are version 0.2.0 and need Edugame Hub 0.3 or later.
+- The Kolibri release file is `edugame-hub-kolibri-<version>.tar.gz` (was
+  `kolibri-games-<version>-offline.tar.gz`).
+
+Also in this version (never released as 0.2.1):
 
 - **Smoke Signals** (Sketches Morph Oddly, Kindling Excitement), a new Server Game: a drawing and
   guessing game for 3 to 12 players, in the style of Telestrations. Someone starts a game and
@@ -11,8 +35,8 @@
   game's ideas and let only coaches start games. See docs/SMOKE_SIGNALS.md. Its zip is attached to
   releases.
 - A new service for Server Games, `smoke-signals`, keeps rooms and their prompts, drawings and
-  guesses in two new tables (a new migration). Rooms are deleted 7 days after their last change.
-- `KG.saveFile(name, blob)`: games can let the player save a picture (PNG or JPEG) or a text file.
+  guesses in two new tables. Rooms are deleted 7 days after their last change.
+- `EdugameHub.saveFile(name, blob)`: games can let the player save a picture (PNG or JPEG) or a text file.
   The games page saves it, since games run in a sandbox without downloads.
 - Games without scores have a **Play** button (not "Free play") and no Challenges button.
 

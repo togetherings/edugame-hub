@@ -4,13 +4,13 @@
  Setup page upload / games folder          Kolibri server (this plugin)
  ┌──────────────────────────┐   install  ┌────────────────────────────────────────────┐
  │ wiki-blaze.zip           │ ─────────▶ │ install.py    installs, rolls back, removes │
- │   kolibri-game.json      │            │ registry.py   finds games                   │
+ │   edugame-hub.json      │            │ registry.py   finds games                   │
  │   index.html, game.js    │            │ service.py    free play, challenges, scores │
  └──────────────────────────┘            │ wiki.py       reads the Wikipedia ZIM       │
  Kolibri channel (HTML5 apps)            │ wikirace.py   Wiki BLAZE rules              │
  ┌──────────────────────────┐   import   │ channel.py    scoreboards for channel games │
  │ lit-lesson-1.zip         │ ─────────▶ │ views.py      page, JSON API, game files    │
- │   kolibri-game.json      │            │ models.py     results in Kolibri's database │
+ │   edugame-hub.json      │            │ models.py     results in Kolibri's database │
  └──────────────────────────┘            └────────────────────────────────────────────┘
  Browser
  ┌───────────────────────────────────────────────────────────────┐
@@ -32,7 +32,7 @@ The manifest's `type` says which kind a game is (`manifest.py`, [GAME_FORMAT.md]
   `photo-guess`, `smoke-signals`), because the server runs the rules, keeps the answers or brings
   players together.
 
-Saved and Scored Games are made with [EduGame Kit](https://github.com/togetherings/edugame-kit)
+Saved and Scored Games are made with [Edugame Kit](https://github.com/togetherings/edugame-kit)
 and reach learners through Kolibri Studio, as HTML5 apps in channels, played in Learn (and
 outside Kolibri altogether). For Scored Games in channels, the plugin only reads the scores they
 save, to show scoreboards (`channel.py`, [CHANNEL_GAMES.md](CHANNEL_GAMES.md)). Saved Games in
@@ -95,18 +95,18 @@ Which attempt counts is worked out when results are read, not stored: in *first*
 learner's earliest attempt that hasn't been reset, so leaving an attempt unfinished doesn't give
 a second chance. Scoreboards use standard competition ranking.
 
-Files on disk, under `<KOLIBRI_HOME>/kolibri_games/`: `games/` (installed zips, `.previous/` for
+Files on disk, under `<KOLIBRI_HOME>/edugame_hub/`: `games/` (installed zips, `.previous/` for
 the version before the last update), and `data_sources.json` (the Wikipedia file's path).
 
 ## Finding games
 
 `registry.discover()` looks in two places and caches the result for 15 seconds:
 
-1. **The games folder** (`<KOLIBRI_HOME>/kolibri_games/games/`), plus any folders in
-   `KOLIBRI_GAMES_PATH` for game makers (which can hold unzipped game folders). Key:
+1. **The games folder** (`<KOLIBRI_HOME>/edugame_hub/games/`), plus any folders in
+   `EDUGAME_HUB_PATH` for game makers (which can hold unzipped game folders). Key:
    `g-<manifest id>`.
 2. **Kolibri channels:** every available HTML5 app (`html5_zip`) whose zip contains a
-   `kolibri-game.json` with `"type": "scored"`. Each zip is opened once and the answer is kept
+   `edugame-hub.json` with `"type": "scored"`. Each zip is opened once and the answer is kept
    by file checksum, so ordinary HTML5 apps cost one look. Resources with the same manifest id
    form one game. Key: `c-<manifest id>`.
 

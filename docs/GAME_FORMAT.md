@@ -1,6 +1,6 @@
 # Making a game
 
-Kolibri Games has three kinds of game. The `type` field in the manifest says which:
+Edugame Hub has three kinds of game. The `type` field in the manifest says which:
 
 | Kind | `type` | What it keeps | How it reaches learners |
 |---|---|---|---|
@@ -8,10 +8,10 @@ Kolibri Games has three kinds of game. The `type` field in the manifest says whi
 | **Scored Games** | `"scored"` | Progress and scores, for scoreboards | Through Kolibri Studio, in a channel |
 | **Server Games** | `"server"` | Progress and scores worked out by the server | Installed on the games page |
 
-**Saved and Scored Games are made with [EduGame Kit](https://github.com/togetherings/edugame-kit)**
+**Saved and Scored Games are made with [Edugame Kit](https://github.com/togetherings/edugame-kit)**
 and added to Kolibri through Kolibri Studio. The kit builds one zip that works in Kolibri channels,
-on the Kolibri Games scoreboards, in Moodle and other learning systems, RACHEL, Sugarizer and
-Kiwix, and adds the right `kolibri-game.json` for you. See [CHANNEL_GAMES.md](CHANNEL_GAMES.md).
+on the Edugame Hub scoreboards, in Moodle and other learning systems, RACHEL, Sugarizer and
+Kiwix, and adds the right `edugame-hub.json` for you. See [CHANNEL_GAMES.md](CHANNEL_GAMES.md).
 
 **This page is about Server Games:** games that need the plugin's server, so they can't go through
 Studio. Wiki BLAZE uses the `wikipedia-race` service ([WIKI_BLAZE.md](WIKI_BLAZE.md)),
@@ -27,13 +27,13 @@ A game is a zip of ordinary web files plus a manifest:
 
 ```
 my-game/
-  kolibri-game.json   the manifest (required)
+  edugame-hub.json   the manifest (required)
   index.html          the start page (or whatever "entry" says)
   game.js, style.css, images, sounds ...
   icon.svg            optional icon shown on the games page
 ```
 
-Zip it with `kolibri-games-pack my-game` (or any zip tool, as long as `kolibri-game.json` is at the
+Zip it with `edugame-hub-pack my-game` (or any zip tool, as long as `edugame-hub.json` is at the
 top of the zip, not inside a folder). A device administrator then installs the zip on the games
 page's **Setup** page.
 
@@ -49,7 +49,7 @@ page's **Setup** page.
 - **Scores come from your game.** The server checks them against your `min` and `max`, records
   every move you report, and measures the time itself. Coaches can see the moves of every attempt.
 
-## Manifest: `kolibri-game.json`
+## Manifest: `edugame-hub.json`
 
 ```json
 {
@@ -99,7 +99,7 @@ page's **Setup** page.
 | `scoring` | Scored and Server Games | What the scores are called and how they're ranked: one score (`label`, `order`, `tiebreak`, `min`, `max`), or several `fields` with `rank_by`, and levels with their own scoreboards (`boards`). `counts` is the default for which attempt counts: `first` (later attempts are practice), `best`, `latest` or `total` (every attempt added up); coaches can change it. `free_play_scoreboard: false` hides the free-play scoreboard, for games whose free-play rounds can't be compared (scores are then only ranked in challenges). See [SCORING.md](SCORING.md). Saved Games have none. |
 | `settings` | no | Options coaches can change on the games page, for free play and for each challenge (games in channels don't have them). Types: `integer`, `number` (with optional `min`, `max`), `boolean`, `choice` (with `choices`), `text`. Each needs `key`, `label` and `default`, and can have a `help` line. |
 | `data` | Server Games | Large data the game needs from the device, by name: `wikipedia` (a Wikipedia .zim file) or `photo-packs` (a folder of photo packs), chosen by an administrator on the Setup page. |
-| `service` | Server Games | A server feature built into Kolibri Games: `"wikipedia-race"` (see [WIKI_BLAZE.md](WIKI_BLAZE.md)), `"photo-guess"` (see [PHOTO_PACKS.md](PHOTO_PACKS.md)) or `"smoke-signals"` (see [SMOKE_SIGNALS.md](SMOKE_SIGNALS.md)). |
+| `service` | Server Games | A server feature built into Edugame Hub: `"wikipedia-race"` (see [WIKI_BLAZE.md](WIKI_BLAZE.md)), `"photo-guess"` (see [PHOTO_PACKS.md](PHOTO_PACKS.md)) or `"smoke-signals"` (see [SMOKE_SIGNALS.md](SMOKE_SIGNALS.md)). |
 | `words` | Games that use `smoke-signals` | A word list for each language, like `{"en": "words/en.txt"}`: ideas for first prompts, one per line. |
 
 Every game also gets these coach settings from the platform: a time limit and, for games with a
@@ -137,22 +137,23 @@ and whether it's a challenge.
 Load it from this exact relative path (the platform always serves its current version there):
 
 ```html
-<script src="__kolibri_games__/sdk.js"></script>
+<script src="__edugame_hub__/sdk.js"></script>
 ```
 
 Every call returns a Promise. Errors have a `code` and a `message` you can show to the player.
 
 ```js
-const KG = window.KolibriGames;
+const KG = window.EdugameHub;
 
 const info = await KG.ready();
 // info.player     {name, role: "learner" | "coach" | "admin"}
 // info.settings   the settings for this play (free play, or the challenge's), defaults filled in
-// info.language   Kolibri's interface language, like "fr" (start in it unless the learner chose another)
+// info.language   the interface language, like "fr" (start in it unless the learner chose another)
+// info.platform   {name: "edugame-hub", host: "kolibri" | "standalone" | "preview" | "browser", version, api: 3}
 // info.rules      {counts: "first"|"best"|"latest"|"total", scoreboard, time_limit: seconds or null}
 // info.challenge  {title, class_name, opens_at, closes_at, ...} or null in free play
 // info.summary    {attempts, counted, first_used}
-// info.preview    true when opened outside Kolibri Games
+// info.preview    true when opened outside Edugame Hub (then host is "browser")
 
 const start = await KG.start({ resume: true });           // games with levels: { board: "level-3" }
 // start.attempt  {id, number, board, practice}
@@ -190,12 +191,12 @@ Notes:
 
 ### Preview mode
 
-Opened outside Kolibri Games (straight from a folder), the SDK runs in preview mode:
+Opened outside Edugame Hub (straight from a folder), the SDK runs in preview mode:
 `info.preview` is `true` and results stay in that browser. Games that use a server `service` can't
 start. To try the full experience without Kolibri, use the preview server:
 
 ```bash
-kolibri-games-preview path/to/folder-with-games [--wikipedia examples/tiny-wiki]
+edugame-hub-preview path/to/folder-with-games [--wikipedia examples/tiny-wiki]
 ```
 
 It runs the real games page with pretend learners, a coach and an administrator (switch with the
@@ -204,10 +205,10 @@ bar at the bottom).
 ## Packaging and installing
 
 ```bash
-kolibri-games-pack my-game                 # dist/org.example.my-game-1.0.0.zip
-kolibri-games-pack --check dist/*.zip      # check a zip
+edugame-hub-pack my-game                 # dist/org.example.my-game-1.0.0.zip
+edugame-hub-pack --check dist/*.zip      # check a zip
 ```
 
 On the device, an administrator opens **Games** in Kolibri's menu, then **Setup**, chooses the
 zip and clicks **Install**. Installing a new version keeps the previous one, so they can go back
-with one click. Zips copied into `<KOLIBRI_HOME>/kolibri_games/games/` by hand work too.
+with one click. Zips copied into `<KOLIBRI_HOME>/edugame_hub/games/` by hand work too.

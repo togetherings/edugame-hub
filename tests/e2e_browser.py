@@ -15,14 +15,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def serve(port):
-    os.environ["KOLIBRI_GAMES_PATH"] = os.pathsep.join([os.path.join(ROOT, "games"), os.path.join(ROOT, "tests", "fixtures", "games")])
+    os.environ["EDUGAME_HUB_PATH"] = os.pathsep.join([os.path.join(ROOT, "games"), os.path.join(ROOT, "tests", "fixtures", "games")])
     import tempfile
 
-    os.environ["KOLIBRI_HOME"] = tempfile.mkdtemp(prefix="kolibri-games-e2e-")
-    os.environ["KOLIBRI_GAMES_DEV_QUIET"] = "1"
-    from kolibri_games import devserver, registry
+    os.environ["KOLIBRI_HOME"] = tempfile.mkdtemp(prefix="edugame-hub-e2e-")
+    os.environ["EDUGAME_HUB_DEV_QUIET"] = "1"
+    from edugame_hub import devserver, registry
 
-    os.environ["KOLIBRI_GAMES_DATA_WIKIPEDIA"] = os.path.join(ROOT, "examples", "tiny-wiki")
+    os.environ["EDUGAME_HUB_DATA_WIKIPEDIA"] = os.path.join(ROOT, "examples", "tiny-wiki")
     devserver.load_channel(os.path.join(ROOT, "examples", "channel-games", "preview.json"))
     registry.discover(refresh=True)
     server = ThreadingHTTPServer(("127.0.0.1", port), devserver.Handler)
@@ -45,7 +45,7 @@ def make_update_zip():
     with zipfile.ZipFile(path, "w") as z:
         for name in os.listdir(folder):
             data = open(os.path.join(folder, name), "rb").read()
-            if name == "kolibri-game.json":
+            if name == "edugame-hub.json":
                 manifest = json.loads(data)
                 manifest["version"] = "9.0.0"
                 data = json.dumps(manifest).encode()

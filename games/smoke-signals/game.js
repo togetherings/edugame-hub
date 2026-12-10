@@ -1,23 +1,23 @@
 /* Smoke Signals (Sketches Morph Oddly, Kindling Excitement).
  *
- * The Kolibri Games server keeps the rooms: who's playing, whose turn it is,
+ * The Edugame Hub server keeps the rooms: who's playing, whose turn it is,
  * the time left, and every prompt, drawing and guess (see the plugin's
  * smokesignals.py and docs/SMOKE_SIGNALS.md). This page asks it for news
  * every two seconds and shows what the player has to do:
  *
- *   KolibriGames.move("create", {speed, rounds})   start a new game (you're the host)
- *   KolibriGames.move("join", {code})              join one
- *   KolibriGames.move("poll", {have})              news: the room, and this player's task
- *   KolibriGames.move("submit", {step, text})      a prompt or a guess
- *   KolibriGames.move("submit", {step, drawing})   a drawing: {strokes: [[colour, size, x, y, x, y, ...]]}
- *   KolibriGames.move("begin" | "skip" | "end" | "remove" | "leave")   the host's buttons, and leaving
- *   KolibriGames.move("chains") / move("chain", {index})   every chain at the end
+ *   EdugameHub.move("create", {speed, rounds})   start a new game (you're the host)
+ *   EdugameHub.move("join", {code})              join one
+ *   EdugameHub.move("poll", {have})              news: the room, and this player's task
+ *   EdugameHub.move("submit", {step, text})      a prompt or a guess
+ *   EdugameHub.move("submit", {step, drawing})   a drawing: {strokes: [[colour, size, x, y, x, y, ...]]}
+ *   EdugameHub.move("begin" | "skip" | "end" | "remove" | "leave")   the host's buttons, and leaving
+ *   EdugameHub.move("chains") / move("chain", {index})   every chain at the end
  *
  * Drawings are kept as lines, not pictures: small to send, and sharp on any screen.
  */
 (function () {
   "use strict";
-  var KG = window.KolibriGames;
+  var KG = window.EdugameHub;
   var $ = function (id) { return document.getElementById(id); };
 
   // The same as the server's smokesignals.py.

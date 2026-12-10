@@ -59,7 +59,7 @@ def build(output):
             # not to Wiki BLAZE, so a test file can do without it.
             pass
         for name, value in {"Name": "test_wiki_en", "Title": "Tiny wiki", "Description": "A tiny wiki for tests",
-                            "Language": "eng", "Creator": "Kolibri Games", "Publisher": "Kolibri Games",
+                            "Language": "eng", "Creator": "Edugame Hub", "Publisher": "Edugame Hub",
                             "Date": "2026-10-28"}.items():
             c.add_metadata(name, value)
         for name in sorted(os.listdir(TINY)):

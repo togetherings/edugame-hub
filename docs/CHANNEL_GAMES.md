@@ -4,7 +4,7 @@
 apps (`.zip`) in a channel. Learners open them from Learn (also offline in the Kolibri app), and
 coaches can put them in lessons and assign them to classes, like any other resource.
 
-- **Saved Games** need nothing from Kolibri Games: Kolibri keeps each learner's progress. The
+- **Saved Games** need nothing from Edugame Hub: Kolibri keeps each learner's progress. The
   games page doesn't list them.
 - **Scored Games** also appear on the games page, under **Scored Games in Learn**, with
   **scoreboards** made from the scores the game saves: one for each level or lesson, and one for
@@ -18,8 +18,8 @@ To add one:
 2. Fill in the title, language and license, and publish the channel.
 3. On the Kolibri device, import the channel (or update it).
 
-The easiest way to make these games is [EduGame Kit](https://github.com/togetherings/edugame-kit):
-its zips already have a `kolibri-game.json` and save scores the way Kolibri Games reads them.
+The easiest way to make these games is [Edugame Kit](https://github.com/togetherings/edugame-kit):
+its zips already have an `edugame-hub.json` and save scores the way Edugame Hub reads them.
 This page explains how that works, and how to make an existing HTML5 app a Scored Game.
 
 ## How it works
@@ -29,7 +29,7 @@ app saves in `cmi.suspend_data` on the server, in the learner's record for that 
 Games reads that saved data. It doesn't change it, and the game doesn't need to know about Kolibri
 Games at all.
 
-To make an HTML5 app a Scored Game, add a `kolibri-game.json` file next to its `index.html`,
+To make an HTML5 app a Scored Game, add an `edugame-hub.json` file next to its `index.html`,
 before you upload the zip to Kolibri Studio. The file says which game the app belongs to and how
 to read scores out of its saved data. HTML5 apps without this file are left alone.
 
@@ -42,7 +42,7 @@ Words used on this page:
   in one mode. If two resources save the same board (a map used in two lessons), they share one
   scoreboard, and each learner's best result counts.
 
-## Games made with EduGame Kit
+## Games made with Edugame Kit
 
 A Scored Game made with the kit saves each board (the game, or each level) as a list of its
 scores in the order of its `scoring.fields`, and its own save data under keys starting with `_`
@@ -52,7 +52,7 @@ scores in the order of its `scoring.fields`, and its own save data under keys st
 { "_v": 1, "_save": { "level": 3 }, "main": [7, 41.5, 3] }
 ```
 
-Its `kolibri-game.json`, which the kit writes, lists the fields and leaves out `saved_data`:
+Its `edugame-hub.json`, which the kit writes, lists the fields and leaves out `saved_data`:
 
 ```json
 {
@@ -260,9 +260,9 @@ another Kolibri server that syncs with this one.
 The preview server can pretend that learners played Scored Games in Learn:
 
 ```
-kolibri-games-preview games --channel examples/channel-games/preview.json
+edugame-hub-preview games --channel examples/channel-games/preview.json
 ```
 
-`preview.json` lists resources (a folder or zip with a `kolibri-game.json`, plus a pretend
+`preview.json` lists resources (a folder or zip with an `edugame-hub.json`, plus a pretend
 content id and title) and pretend saved data for the preview users `amina` and `ben`. Copy it and
 change it to test your own game's manifest.

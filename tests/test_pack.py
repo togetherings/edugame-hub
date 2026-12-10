@@ -5,9 +5,9 @@ import zipfile
 
 import pytest
 
-from kolibri_games import install, registry
-from kolibri_games.pack import PackError, main, pack, verify
-from kolibri_games.sources import ZipSource
+from edugame_hub import install, registry
+from edugame_hub.pack import PackError, main, pack, verify
+from edugame_hub.sources import ZipSource
 from tests.helpers import GAMES, ROOT, game_dir
 
 
@@ -30,9 +30,9 @@ def packed(tmp_path, name, version=None):
         z = zipfile.ZipFile(path)
         files = {n: z.read(n) for n in z.namelist()}
         z.close()
-        data = json.loads(files["kolibri-game.json"])
+        data = json.loads(files["edugame-hub.json"])
         data["version"] = version
-        files["kolibri-game.json"] = json.dumps(data).encode()
+        files["edugame-hub.json"] = json.dumps(data).encode()
         with zipfile.ZipFile(path, "w") as z:
             for n, b in files.items():
                 z.writestr(n, b)
@@ -42,7 +42,7 @@ def packed(tmp_path, name, version=None):
 def test_pack_makes_a_zip_with_the_files_at_the_top(tmp_path):
     path, manifest = pack(game_dir("number-hunt"), str(tmp_path / "nh.zip"))
     names = zipfile.ZipFile(path).namelist()
-    assert "kolibri-game.json" in names and "index.html" in names
+    assert "edugame-hub.json" in names and "index.html" in names
     assert verify(ZipSource(path))[1] == []
     with pytest.raises(PackError):
         pack(str(tmp_path), str(tmp_path / "nothing.zip"))  # no manifest
@@ -61,7 +61,7 @@ def test_games_that_need_device_data_can_be_packed_without_it(home, tmp_path):
 def test_channel_examples_check_but_need_their_app(tmp_path):
     manifest, problems = verify(ZipSource(str(tmp_path / "missing.zip")))
     assert manifest is None and problems
-    from kolibri_games.sources import FolderSource
+    from edugame_hub.sources import FolderSource
 
     m, problems = verify(FolderSource(os.path.join(ROOT, "examples", "channel-games", "lit")))
     assert m.type == "scored" and m.in_channels and "index.html" in " ".join(problems)
@@ -98,11 +98,11 @@ def test_install_refuses_things_that_arent_games(home, tmp_path):
                 z.writestr(n, b)
         return open(path, "rb").read()
 
-    lit = open(os.path.join(ROOT, "examples", "channel-games", "lit", "kolibri-game.json")).read()
+    lit = open(os.path.join(ROOT, "examples", "channel-games", "lit", "edugame-hub.json")).read()
     cases = {
-        "no kolibri-game.json at its top": {"game/kolibri-game.json": lit},
-        "has problems": {"kolibri-game.json": '{"format": 1}'},
-        "start page": {"kolibri-game.json": json.dumps({"format": 1, "type": "saved", "id": "org.example.x", "version": "1.0.0", "title": "X"})},
+        "no edugame-hub.json at its top": {"game/edugame-hub.json": lit},
+        "has problems": {"edugame-hub.json": '{"format": 1}'},
+        "start page": {"edugame-hub.json": json.dumps({"format": 1, "type": "saved", "id": "org.example.x", "version": "1.0.0", "title": "X"})},
     }
     for expected, files in cases.items():
         with pytest.raises(install.InstallError) as e:

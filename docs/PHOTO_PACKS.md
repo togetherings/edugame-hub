@@ -11,8 +11,8 @@ stick).
 
 ## Where they go
 
-Into the photo-packs folder: `<KOLIBRI_HOME>/kolibri_games/photo-packs/` (on Internet-in-a-Box,
-`/library/kolibri/kolibri_games/photo-packs/`). Administrators can choose another folder on the
+Into the photo-packs folder: `<KOLIBRI_HOME>/edugame_hub/photo-packs/` (on Internet-in-a-Box,
+`/library/kolibri/edugame_hub/photo-packs/`). Administrators can choose another folder on the
 Setup page, which also lists the packs it finds.
 
 Each pack is a folder or a `.zip`:
@@ -90,7 +90,7 @@ removed as it's sent, as well as by the pack tool.
 
 ## The game's side
 
-A game that uses photo packs declares, in its `kolibri-game.json`:
+A game that uses photo packs declares, in its `edugame-hub.json`:
 
 ```json
 "service": "photo-guess",

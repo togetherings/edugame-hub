@@ -3,7 +3,7 @@ import pytest
 
 pytest.importorskip("libzim")
 
-from kolibri_games import wiki  # noqa: E402
+from edugame_hub import wiki  # noqa: E402
 from tests.make_test_zim import build  # noqa: E402
 
 

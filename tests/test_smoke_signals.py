@@ -1,9 +1,9 @@
 """Smoke Signals: the turn order, hand-ins, and whole games through the service with several players."""
 import pytest
 
-from kolibri_games import smokesignals as ss
-from kolibri_games.manifest import ManifestError, validate
-from kolibri_games.service import GameService, MemoryStore, PlatformError, Player
+from edugame_hub import smokesignals as ss
+from edugame_hub.manifest import ManifestError, validate
+from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
 from tests.helpers import Clock, folder_game
 
 FAC = "f" * 32
