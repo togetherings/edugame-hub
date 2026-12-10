@@ -31,6 +31,7 @@ Issues = "https://github.com/togetherings/edugame-hub/issues"
 
 [project.scripts]
 edugame-hub-pack = "edugame_hub.pack:main"
+edugame-hub = "edugame_hub.standalone:main"
 edugame-hub-preview = "edugame_hub.devserver:main"
 
 # Lets Kolibri discover the plugin, so it appears in `kolibri plugin list`.

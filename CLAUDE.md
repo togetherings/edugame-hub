@@ -10,18 +10,23 @@
   `smokesignals.py`, `smokerooms.py`, `install.py`, `manifest.py`,
   `registry.py`, `sources.py`, `views_common.py` free of Django imports; Django code lives in `models.py`, `store_django.py`,
   `views.py`, `urls.py`, `management/`.
-- `devserver.py` mirrors the API in `views.py` with the memory store. Change both together.
+- `httpserver.py` mirrors the API in `views.py` without Django; `devserver.py` (preview, memory store,
+  pretend users) and `standalone.py` (`edugame-hub serve`: nicknames, one admin password, `store_sqlite.py`)
+  build on it. Change views.py and httpserver.py together, and keep `store_sqlite.py` in step with the
+  Store interface (the service tests run against both stores).
 - Keep it light for a Raspberry Pi running other services: no heavy dependencies, cache with limits,
   and give slow work limits and pauses (see wiki.shortest_route).
 - Tests: `python -m pytest` (unit), `python -m tests.e2e_browser` (Playwright, preview server),
+  `python -m tests.e2e_standalone` (Playwright, standalone server),
   `tests/integration/smoke.py` (inside a real Kolibri; see .github/workflows/ci.yml).
 - Bump `__version__` in `edugame_hub/__init__.py` and add a CHANGELOG entry before a release.
   Releases are published by a person in GitHub's Releases page (tag `vX.Y.Z`); the Release
   workflow then builds and attaches the files. Claude sessions can't create tags or releases.
 - Three kinds of game (manifest `type`): Saved, Scored and Server Games. Saved and Scored Games are
   made with edugame-kit (github.com/togetherings/edugame-kit) and reach Kolibri through Kolibri Studio
-  (channels); Server Games use a service here and are installed on the games page. Docs should send
-  Saved and Scored Games through Studio, not the Setup page.
+  (channels); Server Games use a service here and are installed on the games page. In Kolibri, docs
+  should send Saved and Scored Games through Studio, not the Setup page; the standalone server installs
+  every kind on the Setup page.
 - Scores: `scoring.py` (the one `scoring` spec: fields, rank_by, counts, boards, saved_data) and
   `ranking.py` (ranking for attempts and channel saves). The kit writes this spec and saves boards as
   lists in field order, "_" keys for its own save: change both repos together.

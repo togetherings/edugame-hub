@@ -59,3 +59,14 @@ class Attempt(object):
         self.status = status
         self.voided = voided
         self.finished_at = datetime(2026, 1, 1, 9, minute, tzinfo=timezone.utc)
+
+
+def make_store(kind, tmp_path):
+    """The memory store, or the standalone server's SQLite store in a temporary file."""
+    if kind == "sqlite":
+        from edugame_hub.store_sqlite import SQLiteStore
+
+        return SQLiteStore(str(tmp_path / "hub.sqlite3"))
+    from edugame_hub.service import MemoryStore
+
+    return MemoryStore()

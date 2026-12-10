@@ -30,7 +30,7 @@ jobs:
         run: edugame-hub-pack games/* --out-dir dist/games && ls -l dist/games
 
   browser:
-    name: Browser test (preview server)
+    name: Browser tests (preview and standalone servers)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +40,7 @@ jobs:
       - run: pip install -e . playwright
       - run: python -m playwright install --with-deps chromium
       - run: tools/ci_run.sh "Browser test" python -m tests.e2e_browser --screenshots screenshots
+      - run: tools/ci_run.sh "Standalone browser test" python -m tests.e2e_standalone --screenshots screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

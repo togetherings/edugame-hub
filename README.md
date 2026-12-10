@@ -1,11 +1,13 @@
 # Edugame Hub
 
 Edugame Hub is a plugin for [Kolibri](https://learningequality.org/kolibri/) that adds a games
-page, scoreboards, challenges, and multiplayer games. Anyone can make games for it, most easily
+page, scoreboards, challenges, and multiplayer games. It also runs on its own, without Kolibri
+(see [Without Kolibri](#without-kolibri)). Anyone can make games for it, most easily
 with [Edugame Kit](https://github.com/togetherings/edugame-kit) and
 [Edugame Template](https://github.com/togetherings/edugame-template). It works fully offline and
 is built with [Internet-in-a-Box](https://internet-in-a-box.org/) in mind.
 
+- Edugame Hubs site: <https://togetherings.github.io/edugame-hub/>
 - Kit docs and examples: <https://togetherings.github.io/edugame-kit/>
 - All our games and tools: <https://togetherings.github.io/>
 
@@ -81,6 +83,22 @@ Run the same command again to update; add `--version 0.3.0` to install a particu
 Then open **Games** in Kolibri's side menu, or go to **`http://<your server>/kolibri/en/edugame_hub/`**
 (on IIAB, usually `http://box.lan/kolibri/en/edugame_hub/`). Learners sign in with their Kolibri
 account, and come straight back to the games page afterwards.
+
+### Without Kolibri
+
+Download `edugame-hub-standalone-<version>.tar.gz` from the
+[latest release](https://github.com/togetherings/edugame-hub/releases/latest), then:
+
+```bash
+tar xzf edugame-hub-standalone-*.tar.gz
+cd edugame-hub-standalone-*
+./install.sh
+~/edugame-hub/venv/bin/edugame-hub serve --data ~/edugame-hub/data
+```
+
+Players open `http://<this computer>:8080/` and choose a nickname. One administrator password
+(set with the link shown at the first start) unlocks settings, challenges, results and the Setup
+page, where any game can be installed. See **[docs/STANDALONE.md](docs/STANDALONE.md)**.
 
 ### Adding games
 

@@ -28,7 +28,10 @@
 
   var API_VERSION = 3; // must match sdk.js
   var CSRF = document.querySelector('meta[name="csrf-token"]').content;
-  var KOLIBRI_ROOT = document.querySelector('meta[name="kolibri-root"]').content || "/";
+  var SIGN_IN = document.querySelector('meta[name="sign-in"]').content || "/";
+  // Where the hub runs: "kolibri", "standalone" or "preview" (which pretends to be Kolibri).
+  var HOST = document.querySelector('meta[name="hub-host"]').content || "kolibri";
+  var STANDALONE = HOST === "standalone";
   var view = document.getElementById("view");
   var barMid = document.getElementById("bar-mid");
   var barEnd = document.getElementById("bar-end");
@@ -75,7 +78,7 @@
         if (!res.ok) {
           var err = new Error(data.message || (res.status === 413
             ? "That file is too big for this server."
-            : "The server didn't answer (" + res.status + "). Check that Kolibri is running."));
+            : "The server didn't answer (" + res.status + "). Check that it's running."));
           err.code = data.error || "http_" + res.status;
           err.status = res.status;
           err.fields = data.fields;
@@ -84,7 +87,7 @@
         return data;
       });
     }, function () {
-      var err = new Error("Can't reach Kolibri. Check your connection to the server.");
+      var err = new Error("Can't reach the server. Check your connection to it.");
       err.code = "offline";
       throw err;
     });
@@ -205,6 +208,14 @@
 
   function showError(err) {
     if (err.code === "signin") {
+      if (STANDALONE) {
+        setView([el("div", { class: "empty" }, [
+          el("h2", { text: "Choose a name to play" }),
+          el("p", { text: "Games keep your results under your name." }),
+          el("p", {}, [el("a", { class: "button primary", href: SIGN_IN + "?next=" + encodeURIComponent(location.hash), text: "Choose a name" })])
+        ])]);
+        return;
+      }
       setView([el("div", { class: "empty" }, [
         el("h2", { text: "Sign in to play" }),
         el("p", { text: "Games use your Kolibri account to save your results." }),
@@ -213,7 +224,7 @@
         // "#" of the game address is encoded twice to survive that step.
         el("p", {}, [el("a", {
           class: "button primary",
-          href: KOLIBRI_ROOT + "?next=" + encodeURIComponent(location.pathname + location.hash.replace("#", "%23")),
+          href: SIGN_IN + "?next=" + encodeURIComponent(location.pathname + location.hash.replace("#", "%23")),
           text: "Sign in"
         })])
       ])]);
@@ -267,7 +278,7 @@
       var head = el("div", { class: "page-head" }, [
         el("div", {}, [
           el("h1", { text: "Games" }),
-          el("p", { text: games.length ? "Your results are saved to your Kolibri account." : "" })
+          el("p", { text: games.length ? (STANDALONE ? "Your results are saved under your name." : "Your results are saved to your Kolibri account.") : "" })
         ]),
         isCoach() && games.some(isRace) ? el("div", { class: "row" }, [el("a", { class: "button quiet", href: "#/lists", text: "Article lists" })]) : null
       ]);
@@ -301,8 +312,10 @@
     return el("div", { class: "empty" }, [
       el("h2", { text: "No games on this device yet" }),
       admin
-        ? el("p", {}, ["Saved and Scored Games come in Kolibri channels: add them in Kolibri Studio and import the channel. ",
-            "Install Server Games, like Wiki BLAZE, on the ", el("a", { href: "#/status", text: "Setup page" }), "."])
+        ? (STANDALONE
+          ? el("p", {}, ["Install games on the ", el("a", { href: "#/status", text: "Setup page" }), "."])
+          : el("p", {}, ["Saved and Scored Games come in Kolibri channels: add them in Kolibri Studio and import the channel. ",
+            "Install Server Games, like Wiki BLAZE, on the ", el("a", { href: "#/status", text: "Setup page" }), "."]))
         : el("p", { text: "Ask your coach or administrator to add some." })
     ]);
   }
@@ -1057,6 +1070,7 @@
     ]);
     var intro = g.origin === "channel"
       ? "These settings apply to everyone in your facility."
+      : STANDALONE ? "Settings for free play, for everyone who plays here. Challenges have their own settings."
       : "Settings for free play, for everyone in your facility. Challenges have their own settings.";
     setView([pageHead([["Games", "#/"]], g.title + " settings", intro), form], { title: g.title });
   }
@@ -1416,9 +1430,9 @@
       }
     }, [
       el("div", { class: "field" }, [
-        el("label", { for: "install-file", text: "Install or update a Server Game" }),
-        el("div", { class: "help", text: "Choose the game's .zip file (at most " + data.max_upload_mb + " MB). Installing a newer version keeps the old one, so you can go back. " +
-          "Saved and Scored Games go in Kolibri channels instead: add them in Kolibri Studio." }),
+        el("label", { for: "install-file", text: STANDALONE ? "Install or update a game" : "Install or update a Server Game" }),
+        el("div", { class: "help", text: "Choose the game's .zip file (at most " + data.max_upload_mb + " MB). Installing a newer version keeps the old one, so you can go back." +
+          (STANDALONE ? "" : " Saved and Scored Games go in Kolibri channels instead: add them in Kolibri Studio.") }),
         file
       ]),
       el("div", { class: "row" }, [btn]),

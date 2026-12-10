@@ -4,6 +4,7 @@
 #   edugame_hub-<v>.tar.gz                source
 #   games/*.zip                              the sample games and Wiki BLAZE, to install on the Setup page
 #   edugame-hub-kolibri-<v>.tar.gz         the Kolibri plugin + libzim wheels (for Wiki BLAZE) for Raspberry Pi and PCs + install.sh
+#   edugame-hub-standalone-<v>.tar.gz     the same wheels, to run without Kolibri, + an installer
 #   SHA256SUMS
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -47,7 +48,36 @@ Edugame Hub $VERSION for Kolibri - offline installer
 https://github.com/togetherings/edugame-hub
 EOF
 tar -czf "dist/edugame-hub-kolibri-$VERSION.tar.gz" -C dist "edugame-hub-kolibri-$VERSION"
-rm -rf "$BUNDLE"
+
+# The same wheels and games, to run on their own without Kolibri.
+SOLO="dist/edugame-hub-standalone-$VERSION"
+mkdir -p "$SOLO"
+cp -r "$BUNDLE/wheels" "$BUNDLE/games" "$SOLO/"
+cp tools/install-standalone.sh "$SOLO/install.sh"
+cp tools/edugame-hub.service.in "$SOLO/"
+cat > "$SOLO/README.txt" <<EOF
+Edugame Hub $VERSION on its own (without Kolibri)
+
+1. Copy this folder to the computer that will run the games page (Linux,
+   macOS or Windows with WSL; Python 3.8 or later).
+2. In a terminal, go into this folder and run:
+
+     ./install.sh
+
+   It installs Edugame Hub into ~/edugame-hub (or --dir somewhere else).
+3. Start it:
+
+     ~/edugame-hub/venv/bin/edugame-hub serve --data ~/edugame-hub/data
+
+   Players open http://<this computer>:8080/ and choose a name. The first
+   start shows a link to set the administrator password, who can install
+   games on the Setup page: the .zip files in games/ here, or any game made
+   with Edugame Kit.
+
+https://github.com/togetherings/edugame-hub
+EOF
+tar -czf "dist/edugame-hub-standalone-$VERSION.tar.gz" -C dist "edugame-hub-standalone-$VERSION"
+rm -rf "$BUNDLE" "$SOLO"
 
 (cd dist && sha256sum ./*.whl ./*.tar.gz games/*.zip > SHA256SUMS)
 echo "Release files:"

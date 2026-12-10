@@ -216,7 +216,8 @@ def index(request):
     html = (
         html.replace("{{CSRF_TOKEN}}", escape(get_token(request)))
         .replace("{{VERSION}}", __version__)
-        .replace("{{KOLIBRI_ROOT}}", escape(_kolibri_root()))
+        .replace("{{SIGN_IN}}", escape(_kolibri_root()))
+        .replace("{{HOST}}", "kolibri")
     )
     response = HttpResponse(html, content_type="text/html; charset=utf-8")
     response["Cache-Control"] = "no-cache"

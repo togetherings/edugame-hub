@@ -24,6 +24,18 @@ the old names are gone, with no fallbacks:
 - The Kolibri release file is `edugame-hub-kolibri-<version>.tar.gz` (was
   `kolibri-games-<version>-offline.tar.gz`).
 
+**Edugame Hub runs on its own too, without Kolibri:** `edugame-hub serve`. Players choose a
+nickname; one administrator password (set with a link shown at the first start, or
+`edugame-hub set-password`) unlocks settings, challenges, results and the Setup page, where
+Saved, Scored and Server Games are installed. Everything is kept in one data folder, with
+results in SQLite. Only Python's standard library is needed. Released as
+`edugame-hub-standalone-<version>.tar.gz`, with an installer and a systemd unit. See
+docs/STANDALONE.md.
+
+- The preview server and the standalone server share one HTTP handler (`httpserver.py`).
+- `EDUGAME_HUB_HOME` sets the hub's own folder outside Kolibri.
+- Edugame Hub has a site on GitHub Pages: https://togetherings.github.io/edugame-hub/
+
 Also in this version (never released as 0.2.1):
 
 - **Smoke Signals** (Sketches Morph Oddly, Kindling Excitement), a new Server Game: a drawing and

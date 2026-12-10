@@ -7,16 +7,16 @@ from edugame_hub import registry
 from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
 from edugame_hub.sources import FolderSource
 from edugame_hub.views_common import results_csv
-from tests.helpers import ALL_GAME_DIRS, GAMES, Clock, folder_game, game_dir
+from tests.helpers import make_store, ALL_GAME_DIRS, GAMES, Clock, folder_game, game_dir
 
 FAC = "f" * 32
 CLASS_A, CLASS_B = "e" * 32, "9" * 32
 
 
-@pytest.fixture
-def setup():
+@pytest.fixture(params=["memory", "sqlite"])
+def setup(request, tmp_path):
     clock = Clock()
-    service = GameService(MemoryStore(), now=clock, background=lambda fn: fn())
+    service = GameService(make_store(request.param, tmp_path), now=clock, background=lambda fn: fn())
     amina = Player("a" * 32, "Amina Learner", FAC, class_ids={CLASS_A})
     ben = Player("b" * 32, "Ben Learner", FAC, class_ids={CLASS_A})
     cara = Player("1" * 32, "Cara Learner", FAC, class_ids={CLASS_B})

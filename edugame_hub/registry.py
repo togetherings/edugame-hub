@@ -52,7 +52,16 @@ def kolibri_home():
         return os.environ.get("KOLIBRI_HOME", os.path.expanduser("~/.kolibri"))
 
 
+#: False outside Kolibri (the standalone server): no Kolibri channels to look in.
+USE_CHANNELS = True
+
+
 def plugin_home():
+    """The hub's own folder: EDUGAME_HUB_HOME (the standalone server's data folder), or
+    <KOLIBRI_HOME>/edugame_hub inside Kolibri."""
+    home = os.environ.get("EDUGAME_HUB_HOME")
+    if home:
+        return home
     return os.path.join(kolibri_home(), "edugame_hub")
 
 
@@ -288,6 +297,8 @@ def _local_games():
 
 def _channel_files(extension, kind=None, preset=None):
     """(path, content dict, file id) for every available file of this type in Kolibri's channels."""
+    if not USE_CHANNELS:
+        return []
     try:
         from kolibri.core.content.models import File
         from kolibri.core.content.utils.paths import get_content_storage_file_path
