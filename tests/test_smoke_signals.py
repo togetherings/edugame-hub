@@ -1,10 +1,10 @@
 """Smoke Signals: the turn order, hand-ins, and whole games through the service with several players."""
 import pytest
 
-from kolibri_games import smokesignals as ss
-from kolibri_games.manifest import ManifestError, validate
-from kolibri_games.service import GameService, MemoryStore, PlatformError, Player
-from tests.helpers import Clock, folder_game
+from edugame_hub import smokesignals as ss
+from edugame_hub.manifest import ManifestError, validate
+from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
+from tests.helpers import make_store, Clock, folder_game
 
 FAC = "f" * 32
 
@@ -78,10 +78,10 @@ def test_the_manifest_needs_words_and_no_scores():
 # ------------------------------------------------------------------ whole games
 
 
-@pytest.fixture
-def table():
+@pytest.fixture(params=["memory", "sqlite"])
+def table(request, tmp_path):
     clock = Clock()
-    service = GameService(MemoryStore(), now=clock, background=lambda fn: fn())
+    service = GameService(make_store(request.param, tmp_path), now=clock, background=lambda fn: fn())
     game = folder_game("smoke-signals")
     players = [Player(c * 32, name, FAC) for c, name in zip("ab123", ["Amina", "Ben", "Cara", "Dev", "Esi"])]
     coach = Player("c" * 32, "Ms Coach", FAC, is_coach=True, coach_class_ids=None)

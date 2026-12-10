@@ -8,14 +8,14 @@ Kiwix).
 ## Setting it up (administrators)
 
 1. **Install the game.** On the games page, open **Setup**, choose `org.togetherings.wiki-blaze-<version>.zip`
-   (attached to each [release](https://github.com/togetherings/kolibri-games/releases)) and click
+   (attached to each [release](https://github.com/togetherings/edugame-hub/releases)) and click
    **Install**.
 2. **Choose the Wikipedia file.** Still on Setup, under *Wikipedia file for Wiki BLAZE*, pick the
    `.zim` file. Files in `/library/zims/content` (where IIAB keeps them) are listed; choose
    *Another file* to type any other path. Use an English Wikipedia file. The default article list
    (below) works best with a file that has the Wikipedia for Schools articles, such as a full
    English Wikipedia or a "Wikipedia for Schools" ZIM.
-3. **libzim** reads the file. `install.sh` installs it. `kolibri manage kolibri_games_check` says
+3. **libzim** reads the file. `install.sh` installs it. `kolibri manage edugame_hub_check` says
    whether it's there.
 
 ## Playing
@@ -52,7 +52,7 @@ On the games page, click **Challenges** on the Wiki BLAZE card, then **New chall
 - **Start and goal:** start typing to see matching titles. Leave both blank and a random pair is
   picked once for the whole challenge.
 
-When you save, Kolibri Games checks that both articles exist and are in the chosen list. Then it
+When you save, Edugame Hub checks that both articles exist and are in the chosen list. Then it
 works out the **shortest route** in the background and shows it to you on the Challenges page
 (for example "5 links: Cat → Mammal → Whale → Ocean → Earth → Moon"). Learners don't see it while
 the challenge is open.

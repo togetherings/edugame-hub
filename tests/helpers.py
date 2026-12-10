@@ -1,8 +1,8 @@
 import os
 from datetime import datetime, timedelta, timezone
 
-from kolibri_games.registry import GameEntry, check
-from kolibri_games.sources import FolderSource
+from edugame_hub.registry import GameEntry, check
+from edugame_hub.sources import FolderSource
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAMES = os.path.join(ROOT, "games")  # the games this repository ships (Server Games)
@@ -59,3 +59,14 @@ class Attempt(object):
         self.status = status
         self.voided = voided
         self.finished_at = datetime(2026, 1, 1, 9, minute, tzinfo=timezone.utc)
+
+
+def make_store(kind, tmp_path):
+    """The memory store, or the standalone server's SQLite store in a temporary file."""
+    if kind == "sqlite":
+        from edugame_hub.store_sqlite import SQLiteStore
+
+        return SQLiteStore(str(tmp_path / "hub.sqlite3"))
+    from edugame_hub.service import MemoryStore
+
+    return MemoryStore()

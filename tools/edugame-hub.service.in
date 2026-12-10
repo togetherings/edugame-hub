@@ -1,0 +1,11 @@
+[Unit]
+Description=Edugame Hub (standalone)
+After=network.target
+
+[Service]
+User=@USER@
+ExecStart=@DIR@/venv/bin/edugame-hub serve --data @DIR@/data --port 8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

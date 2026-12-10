@@ -3,10 +3,10 @@ import os
 
 import pytest
 
-from kolibri_games import photoguess, photos, registry
-from kolibri_games.registry import GameEntry, check
-from kolibri_games.service import GameService, MemoryStore, PlatformError, Player
-from kolibri_games.sources import FolderSource
+from edugame_hub import photoguess, photos, registry
+from edugame_hub.registry import GameEntry, check
+from edugame_hub.service import GameService, MemoryStore, PlatformError, Player
+from edugame_hub.sources import FolderSource
 from tests.helpers import ROOT, Clock
 from tests.make_test_pack import make
 
@@ -25,7 +25,7 @@ def photo_game():
 def hunt(tmp_path):
     folder = str(tmp_path / "packs")
     make(folder)
-    os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"] = folder
+    os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"] = folder
     try:
         game = photo_game()
         assert game.playable, game.problems
@@ -36,13 +36,13 @@ def hunt(tmp_path):
         coach = Player("c" * 32, "Ms Coach", FAC, is_coach=True, coach_class_ids={CLASS_A})
         yield game, service, clock, amina, ben, coach, folder
     finally:
-        del os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"]
+        del os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"]
 
 
 def place_of(service, attempt_id, index):
     ref = service.store.attempt_get(attempt_id).state["places"][index]
     pack_id, _, place_id = ref.partition("/")
-    return photos.find_packs(os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"])[pack_id].places[place_id]
+    return photos.find_packs(os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"])[pack_id].places[place_id]
 
 
 # ----------------------------------------------------------------- packs
@@ -151,12 +151,12 @@ def test_place_mode_favours_big_countries_more(hunt):
 
 
 def test_the_game_needs_photo_packs(tmp_path):
-    os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"] = str(tmp_path)
+    os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"] = str(tmp_path)
     try:
         game = photo_game()
         assert not game.playable and "needs photo packs" in " ".join(game.problems)
     finally:
-        del os.environ["KOLIBRI_GAMES_DATA_PHOTO_PACKS"]
+        del os.environ["EDUGAME_HUB_DATA_PHOTO_PACKS"]
 
 
 # ------------------------------------------------------------ playing

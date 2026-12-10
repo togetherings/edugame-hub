@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kolibri-games"
+name = "edugame-hub"
 dynamic = ["version"]
-description = "A Kolibri plugin for learning games: Saved, Scored and Server Games, class challenges, scoreboards and Wiki BLAZE."
+description = "Edugame Hub: a games page, scoreboards, challenges, and multiplayer games for Kolibri. Anyone can make games for it with Edugame Kit."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -26,30 +26,31 @@ dependencies = []
 wikipedia = ["libzim>=3.1"]
 
 [project.urls]
-Homepage = "https://github.com/togetherings/kolibri-games"
-Issues = "https://github.com/togetherings/kolibri-games/issues"
+Homepage = "https://github.com/togetherings/edugame-hub"
+Issues = "https://github.com/togetherings/edugame-hub/issues"
 
 [project.scripts]
-kolibri-games-pack = "kolibri_games.pack:main"
-kolibri-games-preview = "kolibri_games.devserver:main"
+edugame-hub-pack = "edugame_hub.pack:main"
+edugame-hub = "edugame_hub.standalone:main"
+edugame-hub-preview = "edugame_hub.devserver:main"
 
 # Lets Kolibri discover the plugin, so it appears in `kolibri plugin list`.
 [project.entry-points."kolibri.plugins"]
-kolibri_games = "kolibri_games"
+edugame_hub = "edugame_hub"
 
 [tool.setuptools]
 packages = [
-    "kolibri_games",
-    "kolibri_games.migrations",
-    "kolibri_games.management",
-    "kolibri_games.management.commands",
+    "edugame_hub",
+    "edugame_hub.migrations",
+    "edugame_hub.management",
+    "edugame_hub.management.commands",
 ]
 
 [tool.setuptools.dynamic]
-version = { attr = "kolibri_games.__version__" }
+version = { attr = "edugame_hub.__version__" }
 
 [tool.setuptools.package-data]
-kolibri_games = ["assets/*", "static/kolibri_games.side_nav/*", "build/*.json"]
+edugame_hub = ["assets/*", "static/edugame_hub.side_nav/*", "build/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

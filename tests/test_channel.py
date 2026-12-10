@@ -5,11 +5,11 @@ import zipfile
 
 import pytest
 
-from kolibri_games import channel
-from kolibri_games import manifest as mf
-from kolibri_games.registry import check
-from kolibri_games.service import GameService, MemoryStore, Player
-from kolibri_games.sources import FolderSource, ZipSource
+from edugame_hub import channel
+from edugame_hub import manifest as mf
+from edugame_hub.registry import check
+from edugame_hub.service import GameService, MemoryStore, Player
+from edugame_hub.sources import FolderSource, ZipSource
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAMPLES = os.path.join(ROOT, "examples", "channel-games")
@@ -55,7 +55,7 @@ def test_example_manifests_are_valid_scored_games():
 
 
 def test_scoreboards_problems_are_reported():
-    base = json.load(open(os.path.join(EXAMPLES, "lit", "kolibri-game.json")))
+    base = json.load(open(os.path.join(EXAMPLES, "lit", "edugame-hub.json")))
     bad = dict(base, service="wikipedia-race", scoring={"order": "asc"})
     with pytest.raises(mf.ManifestError) as e:
         mf.validate(bad)
@@ -75,7 +75,7 @@ def test_scoreboards_problems_are_reported():
 
 
 def test_only_scored_games_read_saved_data_and_saved_games_have_no_scores():
-    data = json.load(open(os.path.join(ROOT, "games", "wiki-blaze", "kolibri-game.json")))
+    data = json.load(open(os.path.join(ROOT, "games", "wiki-blaze", "edugame-hub.json")))
     with pytest.raises(mf.ManifestError) as e:  # a Server Game isn't in channels
         mf.validate(dict(data, scoring=dict(data["scoring"], saved_data={"in": "scorm"})))
     assert "only for Scored Games in channels" in " ".join(e.value.problems)
@@ -92,7 +92,7 @@ KIT = {"format": 1, "type": "scored", "id": "org.example.kit-game", "version": "
 
 
 def test_kit_games_scores_are_read_and_their_saves_skipped():
-    # A Scored Game made with EduGame Kit keeps each board as a list of its fields' values,
+    # A Scored Game made with Edugame Kit keeps each board as a list of its fields' values,
     # and its own save under keys starting with "_".
     m = mf.validate(KIT)
     found = channel.read_boards(m.channel_spec, scorm({"_v": 1, "_save": {"level": 3, "stars": [1, 2]}, "main": [7, 41.5, 3]}))
@@ -241,7 +241,7 @@ def test_lit_boards_are_named_after_their_resource_and_summary_counts_mine():
 
 
 def test_resources_group_into_one_game_per_id_using_the_newest_manifest():
-    old = json.load(open(os.path.join(EXAMPLES, "singe", "kolibri-game.json")))
+    old = json.load(open(os.path.join(EXAMPLES, "singe", "edugame-hub.json")))
     old["version"] = "0.1.0"
     old["title"] = "Old title"
     old["scoring"]["boards"]["names"] = {"mars": "Mars"}
@@ -260,7 +260,7 @@ def test_resources_group_into_one_game_per_id_using_the_newest_manifest():
 def test_zip_source_reads_the_manifest(tmp_path):
     path = str(tmp_path / "lit.zip")
     with zipfile.ZipFile(path, "w") as z:
-        z.write(os.path.join(EXAMPLES, "lit", "kolibri-game.json"), "kolibri-game.json")
+        z.write(os.path.join(EXAMPLES, "lit", "edugame-hub.json"), "edugame-hub.json")
         z.writestr("index.html", "<p>hi</p>")
     source = ZipSource(path)
     assert source.has_manifest() and source.manifest().id == "org.togetherings.lit"

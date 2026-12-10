@@ -4,8 +4,8 @@ Integration test inside a real Kolibri. Run from the repository folder with:
     kolibri manage shell -c "exec(open('tests/integration/smoke.py').read())"
 
 Expects the plugin enabled and migrated, the device provisioned (with a super
-admin called "admin"), and KOLIBRI_GAMES_PATH pointing at the repository's
-games/ folder. KOLIBRI_GAMES_TEST_WIKI can point at a test Wikipedia ZIM
+admin called "admin"), and EDUGAME_HUB_PATH pointing at the repository's
+games/ folder. EDUGAME_HUB_TEST_WIKI can point at a test Wikipedia ZIM
 (made with: python -m tests.make_test_zim tiny.zim) to test Wiki BLAZE.
 Creates test users in the current Kolibri database, so only use a throwaway one.
 """
@@ -21,9 +21,9 @@ from django.test import Client
 from django.urls import get_resolver
 
 from kolibri.core.auth.models import Classroom, Facility, FacilityUser
-from kolibri_games import registry
-from kolibri_games.management.commands.kolibri_games_check import page_routes
-from kolibri_games.models import Challenge
+from edugame_hub import registry
+from edugame_hub.management.commands.edugame_hub_check import page_routes
+from edugame_hub.models import Challenge
 
 FAILURES = []
 
@@ -104,8 +104,8 @@ r = learner.get(play)
 check(r.status_code == 200 and b"Number Hunt" in r.content, "game page served from play link")
 csp = r.get("Content-Security-Policy", "")
 check("sandbox allow-scripts" in csp and "allow-same-origin" not in csp, "game files are sandboxed: %s" % csp)
-check(learner.get(play + "__kolibri_games__/sdk.js").status_code == 200, "SDK served inside the game")
-check(learner.get(play + "../../kolibri-game.json").status_code in (403, 404), "path escape blocked")
+check(learner.get(play + "__edugame_hub__/sdk.js").status_code == 200, "SDK served inside the game")
+check(learner.get(play + "../../edugame-hub.json").status_code in (403, 404), "path escape blocked")
 check(Client().get(base + "play/bad-token/index.html").status_code == 403, "bad play token rejected")
 
 status, started = jpost(learner, base + "api/games/%s/attempts" % NH)
@@ -193,7 +193,7 @@ check(status == 200 and not Challenge.objects.filter(id=cid).exists(), "coach de
 
 SMOKE = "g-org.togetherings.smoke-signals"
 try:
-    from kolibri_games.models import Room, RoomEntry
+    from edugame_hub.models import Room, RoomEntry
 
     seats = []
     for user in (amina, ben, cara):
@@ -253,7 +253,7 @@ if admin is not None:
     with zipfile.ZipFile(buf, "w") as z:
         for name in os.listdir("tests/fixtures/games/memory-match"):
             content = open(os.path.join("tests/fixtures/games/memory-match", name), "rb").read()
-            if name == "kolibri-game.json":
+            if name == "edugame-hub.json":
                 m = json.loads(content)
                 m["id"], m["version"], m["title"] = "org.example.installed", "1.0.0", "Installed Match"
                 content = json.dumps(m).encode()
@@ -306,7 +306,7 @@ if admin is not None:
 
 # ------------------------------------------------------------ Wiki BLAZE
 
-wiki_zim = os.environ.get("KOLIBRI_GAMES_TEST_WIKI")
+wiki_zim = os.environ.get("EDUGAME_HUB_TEST_WIKI")
 if wiki_zim and admin is not None:
     status, _ = jpost(a, base + "api/data-sources", {"name": "wikipedia", "path": wiki_zim})
     check(status == 200, "administrator chose the Wikipedia file")
@@ -345,7 +345,7 @@ if wiki_zim and admin is not None:
     status, info = jget(c, base + "api/article-lists/%d?game=%s" % (saved["id"], BLAZE))
     check(info.get("found") == 3 and info.get("missing") == ["Mars"], "article list checked against Wikipedia: %s" % info)
 else:
-    print("skip Wiki BLAZE test (KOLIBRI_GAMES_TEST_WIKI not set)")
+    print("skip Wiki BLAZE test (EDUGAME_HUB_TEST_WIKI not set)")
 
 # ------------------------------------------------------------ games in channels
 
@@ -366,9 +366,9 @@ try:
         with zipfile.ZipFile(target, "w") as z:
             z.writestr("index.html", "<p>%s</p>" % title)
             if manifest is not None:
-                z.writestr("kolibri-game.json", json.dumps(manifest))
+                z.writestr("edugame-hub.json", json.dumps(manifest))
             elif with_manifest:
-                z.write(os.path.join(LIT, "kolibri-game.json"), "kolibri-game.json")
+                z.write(os.path.join(LIT, "edugame-hub.json"), "edugame-hub.json")
         local = LocalFile.objects.create(id=checksum, extension="zip", available=True, file_size=os.path.getsize(target))
         channel_id = uuid.uuid4().hex
         node = ContentNode.objects.create(
@@ -389,7 +389,7 @@ try:
     lesson1 = html5_resource("Lesson 1: Left-hand home keys")
     lesson1_copy = html5_resource("Lesson 1 again")
     plain = html5_resource("An ordinary HTML5 app", with_manifest=False)
-    # What EduGame Kit writes: every field, in the order the save helper saves them.
+    # What Edugame Kit writes: every field, in the order the save helper saves them.
     kit = {"format": 1, "type": "scored", "id": "org.example.kit-hunt", "version": "1.0.0", "title": "Kit Hunt",
            "scoring": {"fields": [{"key": "score", "label": "Guesses", "order": "asc"},
                                   {"key": "time", "label": "Time", "source": "time", "order": "asc", "total": "sum"},
@@ -398,7 +398,7 @@ try:
     kit_node = html5_resource("Kit Hunt", manifest=kit)
     html5_resource("Kit Story", manifest={"format": 1, "type": "saved", "id": "org.example.kit-story",
                                           "version": "1.0.0", "title": "Kit Story"})
-    blaze = json.load(open(os.path.join(os.getcwd(), "games", "wiki-blaze", "kolibri-game.json")))
+    blaze = json.load(open(os.path.join(os.getcwd(), "games", "wiki-blaze", "edugame-hub.json")))
     html5_resource("Server game in a channel", manifest=blaze)
     played(amina, kit_node, {"_v": 1, "_save": {"level": 2}, "main": [6, 30.5, 2]})
     played(ben, kit_node, {"main": [4, 50, 1]})
@@ -437,7 +437,7 @@ try:
     status, scores = jget(learner, base + "api/games/c-org.example.kit-hunt/boards")
     rows = [(r["rank"], r["name"], r["values"]) for r in (scores.get("boards") or [{}])[0].get("rows", [])]
     check(rows == [(1, "Ben Test", {"score": 4, "time": 50, "plays": 1}), (2, "Amina Test", {"score": 6, "time": 30.5, "plays": 2})],
-          "an EduGame Kit game's scoreboard comes from its scoring section: %s" % rows)
+          "an Edugame Kit game's scoreboard comes from its scoring section: %s" % rows)
 except Exception as e:  # noqa: BLE001
     import traceback
 
@@ -448,6 +448,6 @@ print()
 if FAILURES:
     print("%d check(s) failed" % len(FAILURES))
     sys.exit(1)
-tested = "with Wiki BLAZE" if os.environ.get("KOLIBRI_GAMES_TEST_WIKI") else "WITHOUT Wiki BLAZE"
+tested = "with Wiki BLAZE" if os.environ.get("EDUGAME_HUB_TEST_WIKI") else "WITHOUT Wiki BLAZE"
 print("::notice title=Integration test::SMOKE OK %s" % tested)
 print("SMOKE OK")

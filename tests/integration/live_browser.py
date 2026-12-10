@@ -27,7 +27,7 @@ def main(base, username, password):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1200, "height": 900})
-        page.on("console", lambda m: m.type in ("error", "warning") and "Kolibri Games" in m.text and errors.append(m.text))
+        page.on("console", lambda m: m.type in ("error", "warning") and "Edugame Hub" in m.text and errors.append(m.text))
 
         # 1. Signed out -> sign in -> back to the game
         try:
@@ -45,7 +45,7 @@ def main(base, username, password):
 
 
 def sign_in_round_trip(page, base, username, password, check):
-    page.goto(base + "en/kolibri_games/#/play/" + GAME)
+    page.goto(base + "en/edugame_hub/#/play/" + GAME)
     page.get_by_role("link", name="Sign in").click()
     page.locator("#username input").wait_for(timeout=60000)
     check("next=" in page.url, "sign-in page received the return address: %s" % page.url)
@@ -54,8 +54,8 @@ def sign_in_round_trip(page, base, username, password, check):
     page.locator("#password input").wait_for(timeout=30000)
     page.locator("#password input").fill(password)
     page.locator("#password input").press("Enter")
-    # The sign-in address also mentions kolibri_games (in "next"), so match the path only.
-    page.wait_for_url(lambda url: "/kolibri_games/" in urlsplit(url).path, timeout=60000)
+    # The sign-in address also mentions edugame_hub (in "next"), so match the path only.
+    page.wait_for_url(lambda url: "/edugame_hub/" in urlsplit(url).path, timeout=60000)
     check("#/play/" + GAME in page.url, "came back to the game after signing in: %s" % page.url)
     page.locator("iframe.game-frame").wait_for(timeout=30000)
     frame = page.frame_locator("iframe.game-frame")
@@ -80,7 +80,7 @@ def menu_check(page, base, check, errors):
     games = [i for i in items if i["label"] == "Games"]
     check(bool(games), "'Games' is in Kolibri's side menu")
     if games:
-        check(games[0]["url"].rstrip("/").endswith("kolibri_games"), "menu link points at the games page")
+        check(games[0]["url"].rstrip("/").endswith("edugame_hub"), "menu link points at the games page")
     check(not errors, "no errors from the menu script: %s" % errors)
     return labels
 

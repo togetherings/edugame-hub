@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edugame Hub</title>
+<meta name="description" content="A games page, scoreboards, challenges, and multiplayer games for Kolibri, or on their own. Works offline.">
+<style>
+:root{--paper:#edf0f4;--surface:#fff;--ink:#1b2230;--muted:#5a6475;--line:#d5dae2;--action:#3b3fc4;--soft:#e6e7fb;
+--ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Cantarell,sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#12161d;--surface:#1b212b;--ink:#e6e9ee;--muted:#9aa4b3;--line:#2e3643;--action:#8f93ff;--soft:#262a52}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--ui)}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.2rem}
+header .wrap{display:flex;align-items:center;gap:.7rem;padding-top:.8rem;padding-bottom:.8rem}
+header b{font-size:1.15rem}header nav{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap}
+a{color:var(--action)}h1{font-size:2.1rem;line-height:1.2;margin:2.2rem 0 .6rem}h2{margin:2.2rem 0 .6rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:44rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
+.card h3{margin:.1rem 0 .4rem}.card p{margin:.3rem 0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-size:.9rem}
+.button{display:inline-block;background:var(--action);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:8px;font-weight:600}
+@media (prefers-color-scheme:dark){.button{color:#11142e}}
+footer{margin:3rem 0 2rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="28" height="18" rx="9" fill="#3b3fc4"/>
+  <path d="M9 13.5h3v-3h2.5v3h3V16h-3v3H12v-3H9z" fill="#fff"/><circle cx="22" cy="13.5" r="1.9" fill="#f0b400"/><circle cx="25" cy="17.5" r="1.9" fill="#fff"/></svg>
+  <b>Edugame Hub</b>
+  <nav><a href="#install">Install</a><a href="#make">Make games</a><a href="https://github.com/togetherings/edugame-hub">Code</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Learning games, with scoreboards and challenges, that work offline</h1>
+  <p class="lead">Edugame Hub adds a games page, scoreboards, challenges, and multiplayer games to
+  <a href="https://learningequality.org/kolibri/">Kolibri</a>. It also runs on its own, on any computer with Python.
+  Anyone can make games for it.</p>
+  <p><a class="button" href="https://github.com/togetherings/edugame-hub/releases/latest">Download the latest release</a></p>
+
+  <div class="cards">
+    <div class="card"><h3>Three kinds of game</h3><p><b>Saved Games</b> keep each player's progress. <b>Scored Games</b> also
+      keep scores, with a scoreboard for each level and one for the whole game. <b>Server Games</b>, like Wiki BLAZE and
+      Smoke Signals, need the hub's server to run.</p></div>
+    <div class="card"><h3>Challenges and results</h3><p>Set a game up as a challenge with its own settings, dates, and
+      scoreboard. See every attempt, choose which one counts, export results, and give a player a fresh start.</p></div>
+    <div class="card"><h3>Made for offline</h3><p>Light enough for a Raspberry Pi running Internet-in-a-Box. No internet
+      connection needed, no web fonts, nothing loaded from elsewhere.</p></div>
+  </div>
+
+  <h2 id="install">Install</h2>
+  <div class="cards">
+    <div class="card"><h3>In Kolibri</h3><p>On the Kolibri server:</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/togetherings/edugame-hub/main/install.sh | sudo bash</pre>
+      <p>Without internet, use <code>edugame-hub-kolibri-&lt;version&gt;.tar.gz</code> from the release. Then open
+      <b>Games</b> in Kolibri's menu.</p></div>
+    <div class="card"><h3>On its own</h3><p>Unpack <code>edugame-hub-standalone-&lt;version&gt;.tar.gz</code> from the release, then:</p>
+<pre>./install.sh
+~/edugame-hub/venv/bin/edugame-hub serve --data ~/edugame-hub/data</pre>
+      <p>Players choose a nickname; one administrator password looks after the rest.
+      <a href="https://github.com/togetherings/edugame-hub/blob/main/docs/STANDALONE.md">More about running it on its own</a>.</p></div>
+  </div>
+
+  <h2 id="make">Make games</h2>
+  <p>Saved and Scored Games are easiest to make with <a href="https://togetherings.github.io/edugame-kit/">Edugame Kit</a>:
+  start from <a href="https://github.com/togetherings/edugame-template">Edugame Template</a>, and the kit builds one zip that
+  works in Edugame Hub, Kolibri channels, Moodle, and more. Server Games use the hub's SDK and one of its services:
+  see the <a href="https://github.com/togetherings/edugame-hub/blob/main/docs/GAME_FORMAT.md">game format</a> and
+  <a href="https://github.com/togetherings/edugame-hub/blob/main/docs/SCORING.md">scoring</a>.</p>
+  <p>Looking for games to play? See <a href="https://togetherings.github.io/">all our games and tools</a>.</p>
+
+  <footer>Edugame Hub is made by <a href="https://github.com/togetherings">Togetherings</a>, the makers of Faya Games.
+  It's an independent project, not made by or connected with Learning Equality, the makers of Kolibri.
+  MIT licence.</footer>
+</main>
+</body>
+</html>

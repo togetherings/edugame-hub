@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Kolibri Games installer and updater.
+# Edugame Hub installer and updater.
 #
-# Installs (or updates) the Kolibri Games plugin into the Kolibri already on
+# Installs (or updates) the Edugame Hub plugin into the Kolibri already on
 # this machine, e.g. on Internet-in-a-Box. Safe to run again: it updates to the
 # newest release and leaves your games and results alone.
 #
-#   Online:   curl -fsSL https://raw.githubusercontent.com/togetherings/kolibri-games/main/install.sh | sudo bash
+#   Online:   curl -fsSL https://raw.githubusercontent.com/togetherings/edugame-hub/main/install.sh | sudo bash
 #   Version:  ... | sudo bash -s -- --version 0.1.0
 #   Offline:  unpack the offline bundle, then:  sudo ./install.sh
 #   Remove:   sudo ./install.sh --uninstall
@@ -20,9 +20,9 @@
 #   --uninstall     disable and remove the plugin (results stay in Kolibri's database)
 set -euo pipefail
 
-REPO="togetherings/kolibri-games"
-PACKAGE="kolibri-games"
-PLUGIN="kolibri_games"
+REPO="togetherings/edugame-hub"
+PACKAGE="edugame-hub"
+PLUGIN="edugame_hub"
 VERSION=""
 WHEEL=""
 BUNDLE=""
@@ -140,8 +140,8 @@ restart_kolibri() {
 # ---------------------------------------------------------------- uninstall
 
 if [ "$UNINSTALL" -eq 1 ]; then
-  [ -n "$PREVIOUS" ] || die "Kolibri Games isn't installed."
-  say "Disabling and removing Kolibri Games $PREVIOUS"
+  [ -n "$PREVIOUS" ] || die "Edugame Hub isn't installed."
+  say "Disabling and removing Edugame Hub $PREVIOUS"
   run_kolibri plugin disable "$PLUGIN" || true
   "$PY" -m pip uninstall -y "${PIP_FLAGS[@]}" "$PACKAGE"
   restart_kolibri
@@ -156,7 +156,7 @@ if [ -n "$WHEEL" ]; then
   SPEC=("$WHEEL")
   SOURCE="file $WHEEL"
 elif [ -n "$BUNDLE" ]; then
-  ls "$BUNDLE"/wheels/kolibri_games-*.whl >/dev/null 2>&1 || die "No kolibri_games wheel in $BUNDLE/wheels."
+  ls "$BUNDLE"/wheels/edugame_hub-*.whl >/dev/null 2>&1 || die "No edugame_hub wheel in $BUNDLE/wheels."
   SPEC=(--no-index --find-links "$BUNDLE/wheels" "$PACKAGE")
   SOURCE="offline bundle $BUNDLE"
 else
@@ -168,27 +168,27 @@ else
     VERSION="${VERSION#v}"
     case "$VERSION" in
       [0-9]*) ;;
-      *) die "No releases of Kolibri Games found yet." ;;
+      *) die "No releases of Edugame Hub found yet." ;;
     esac
   fi
-  SPEC=("https://github.com/$REPO/releases/download/v$VERSION/kolibri_games-$VERSION-py3-none-any.whl")
+  SPEC=("https://github.com/$REPO/releases/download/v$VERSION/edugame_hub-$VERSION-py3-none-any.whl")
   SOURCE="release $VERSION"
 fi
 
 # ------------------------------------------------------------------ install
 
 if [ -n "$PREVIOUS" ]; then
-  say "Updating Kolibri Games $PREVIOUS from $SOURCE"
+  say "Updating Edugame Hub $PREVIOUS from $SOURCE"
   say "Backing up Kolibri's database first"
   run_kolibri manage dbbackup || warn "The database backup didn't work; continuing anyway."
 else
-  say "Installing Kolibri Games from $SOURCE"
+  say "Installing Edugame Hub from $SOURCE"
 fi
 
 rollback() {
   warn "Something went wrong."
   if [ -n "$PREVIOUS" ]; then
-    warn "Putting back Kolibri Games $PREVIOUS."
+    warn "Putting back Edugame Hub $PREVIOUS."
     "$PY" -m pip install "${PIP_FLAGS[@]}" "$PACKAGE==$PREVIOUS" >/dev/null 2>&1 \
       || warn "Couldn't reinstall $PREVIOUS automatically. Run this script with --version $PREVIOUS."
     warn "If the database needs restoring, use: kolibri manage dbrestore --latest"
@@ -214,16 +214,16 @@ say "Enabling the plugin and updating the database"
 run_kolibri plugin enable "$PLUGIN"
 run_kolibri manage migrate --noinput
 
-mkdir -p "$KHOME/kolibri_games/games" "$KHOME/kolibri_games/photo-packs"
-chown "$KUSER" "$KHOME/kolibri_games" "$KHOME/kolibri_games/games" "$KHOME/kolibri_games/photo-packs" 2>/dev/null || true
+mkdir -p "$KHOME/edugame_hub/games" "$KHOME/edugame_hub/photo-packs"
+chown "$KUSER" "$KHOME/edugame_hub" "$KHOME/edugame_hub/games" "$KHOME/edugame_hub/photo-packs" 2>/dev/null || true
 
 say "Checking the setup"
-run_kolibri manage kolibri_games_check
+run_kolibri manage edugame_hub_check
 trap - ERR
 
 restart_kolibri
-say "Kolibri Games $NEW is installed."
+say "Edugame Hub $NEW is installed."
 echo "Install Free-play Games on the games page: open Games in Kolibri's menu, then Setup."
 echo "(Game .zip files are attached to each release. You can also copy them into"
-echo "  $KHOME/kolibri_games/games )"
+echo "  $KHOME/edugame_hub/games )"
 echo "Classroom Games come in Kolibri channels, like any other resource."

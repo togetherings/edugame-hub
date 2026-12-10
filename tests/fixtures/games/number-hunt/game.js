@@ -1,9 +1,9 @@
 /* Number Hunt: the game picks a secret number and answers each guess.
- * Every guess is sent to Kolibri Games with KolibriGames.move(), so coaches
+ * Every guess is sent to Edugame Hub with EdugameHub.move(), so coaches
  * can see how each game went, and the score is the number of guesses. */
 (function () {
   "use strict";
-  var KG = window.KolibriGames;
+  var KG = window.EdugameHub;
   var $ = function (id) { return document.getElementById(id); };
   var S = { low: 1, high: 100, min: 1, max: 100, guesses: [], busy: false, over: false, secret: 0, top: 100 };
 
